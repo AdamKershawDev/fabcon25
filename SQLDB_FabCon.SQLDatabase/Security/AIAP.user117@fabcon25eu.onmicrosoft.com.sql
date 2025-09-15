@@ -1,0 +1,6 @@
+CREATE USER [AIAP.user117@fabcon25eu.onmicrosoft.com]
+    WITH SID = 0x48177C5DCE4BF64C8E541FD79C1AC7ED, TYPE = E;
+
+
+GO
+

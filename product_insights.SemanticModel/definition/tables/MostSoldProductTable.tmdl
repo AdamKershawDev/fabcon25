@@ -1,0 +1,46 @@
+table MostSoldProductTable
+	lineageTag: 47ae3e8e-b285-4332-9d9d-99360ddd543b
+	sourceLineageTag: [SalesLT].[MostSoldProductTable]
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7ecec401-d629-4635-84ca-af03347464ae
+		sourceLineageTag: ProductID
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalSold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 41e02c15-272b-4236-8dd2-432ad0cfd4b7
+		sourceLineageTag: TotalSold
+		summarizeBy: sum
+		sourceColumn: TotalSold
+
+		annotation SummarizationSetBy = Automatic
+
+	column MSSQL_System_Uniquifier_1458104235
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8db03494-da51-41f2-ac65-f2e99b5a9b2b
+		sourceLineageTag: MSSQL_System_Uniquifier_1458104235
+		summarizeBy: sum
+		sourceColumn: MSSQL_System_Uniquifier_1458104235
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MostSoldProductTable = entity
+		mode: directLake
+		source
+			entityName: MostSoldProductTable
+			schemaName: SalesLT
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
